@@ -1,0 +1,97 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: #f4efe6;
+  --paper: #fffdf7;
+  --ink: #11221f;
+  --accent: #d45c2e;
+  --canvas-rgb: 244 239 230;
+  --paper-rgb: 255 253 247;
+  --ink-rgb: 17 34 31;
+  --accent-rgb: 212 92 46;
+}
+
+@layer base {
+  body {
+    @apply min-h-screen bg-canvas text-ink antialiased;
+    font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  }
+
+  .font-display {
+    font-family: "Fraunces", Georgia, serif;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl border border-ink/10 bg-paper shadow-[0_12px_30px_rgba(17,34,31,0.08)];
+  }
+
+  .label {
+    @apply mb-1 block text-sm font-medium text-ink/80;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-ink/20 bg-white px-4 py-2.5 text-sm text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20;
+  }
+
+  .btn-primary {
+    @apply rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition hover:bg-accent;
+  }
+
+  .btn-secondary {
+    @apply rounded-xl border border-ink/20 px-4 py-2 text-sm font-medium text-ink transition hover:bg-paper;
+  }
+
+  .error-text {
+    @apply mt-1 text-sm text-red-600;
+  }
+
+  .pill {
+    @apply inline-flex rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent;
+  }
+}
+
+.bg-canvas {
+  background: radial-gradient(circle at 15% 10%, #ffe0c6 0%, rgba(255, 224, 198, 0) 38%),
+    radial-gradient(circle at 85% 18%, #bfdad2 0%, rgba(191, 218, 210, 0) 30%),
+    var(--canvas);
+}
+
+.bg-paper {
+  background-color: var(--paper);
+}
+
+.text-ink {
+  color: var(--ink);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.bg-shape {
+  position: fixed;
+  inset: auto -10% -35% -10%;
+  height: 55vh;
+  background: linear-gradient(160deg, rgba(17, 34, 31, 0.12), rgba(212, 92, 46, 0.15));
+  filter: blur(70px);
+  animation: floatShape 8s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes floatShape {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
